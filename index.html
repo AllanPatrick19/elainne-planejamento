@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planejamento de Validação de Produtos — Elainne Ourives</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f7f7f9; --panel2:#f0f1f4; --ink:#1c1f26; --muted:#6b7280;
+    --line:#e4e6eb; --accent:#a87b22; --accent-soft:#f4ecd8;
+    --green:#0f9d58; --green-bg:#e7f5ee; --yellow:#b8860b; --yellow-bg:#fbf3df; --red:#d23f3f; --red-bg:#fcebea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .layout{display:flex;min-height:100vh}
+  /* Sidebar */
+  aside{width:264px;background:var(--panel);border-right:1px solid var(--line);padding:28px 20px;
+    position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+  aside h1{font-size:15px;letter-spacing:.5px;margin:0 0 4px;color:var(--ink)}
+  aside .sub{font-size:12px;color:var(--muted);margin-bottom:24px}
+  nav a{display:block;color:var(--muted);text-decoration:none;font-size:13.5px;padding:9px 12px;
+    border-radius:8px;margin-bottom:2px;transition:.15s}
+  nav a:hover{background:var(--panel2);color:var(--ink)}
+  nav a.active{background:var(--accent);color:#fff}
+  /* Content */
+  main{flex:1;padding:52px 60px;max-width:920px}
+  section{margin-bottom:56px;scroll-margin-top:24px}
+  h2{font-size:25px;margin:0 0 8px;border-bottom:2px solid var(--line);padding-bottom:12px;letter-spacing:-.2px}
+  h2 .tag{font-size:11.5px;color:var(--accent);font-weight:700;display:block;margin-bottom:6px;letter-spacing:1.2px}
+  h3{font-size:17px;margin:28px 0 10px;color:var(--ink)}
+  p,li{font-size:15px;color:#3a3f4a}
+  .lead{font-size:16px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--panel2);color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:3px 11px;border-radius:20px;font-size:12px;font-weight:600}
+  .green{background:var(--green-bg);color:var(--green)}
+  .yellow{background:var(--yellow-bg);color:var(--yellow)}
+  .red{background:var(--red-bg);color:var(--red)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:15px 19px;border-radius:0 10px 10px 0;margin:18px 0;font-size:14.5px;color:#4a3f20}
+  .funnel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 0;margin:20px 0}
+  .funnel .step{padding:16px 24px;border-bottom:1px solid var(--line)}
+  .funnel .step:last-child{border-bottom:none}
+  .funnel .step .t{font-size:15px;font-weight:700;color:var(--ink)}
+  .funnel .step .d{font-size:13.5px;color:var(--muted)}
+  .funnel .step.win{background:var(--accent-soft)}
+  /* Desenho de funil */
+  .flow{margin:26px auto;max-width:580px}
+  .flow .box{margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 20px;text-align:center;box-shadow:0 1px 3px rgba(20,22,28,.05);transition:width .2s}
+  .flow .box .s{font-size:10.5px;letter-spacing:1.2px;color:var(--accent);font-weight:700;text-transform:uppercase}
+  .flow .box .t{font-size:16px;font-weight:700;color:var(--ink);margin-top:3px;letter-spacing:-.2px}
+  .flow .box .d{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+  .flow .box.win{background:var(--accent-soft);border-color:#e3d2a3}
+  .flow .arrow{text-align:center;color:#c2c6cf;font-size:18px;line-height:1;margin:7px 0}
+  @media(max-width:560px){.flow .box{width:100%!important}}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .grid .card{margin:0;text-align:center;padding:22px 16px}
+  .grid .big{font-size:30px;font-weight:800;color:var(--accent);display:block;letter-spacing:-1px}
+  .grid .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+  ul{padding-left:20px}
+  li{margin-bottom:6px}
+  footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:20px;margin-top:44px}
+  @media(max-width:780px){.layout{flex-direction:column}aside{width:100%;height:auto;position:static}main{padding:30px 22px}.grid{grid-template-columns:1fr}}
+  @media print{aside{display:none}main{max-width:100%}body{color:#000}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h1>ELAINNE OURIVES</h1>
+    <div class="sub">Planejamento de Validação de Produtos · Jun/2026</div>
+    <nav id="nav">
+      <a href="#funil">1. Como funciona o funil</a>
+      <a href="#objetivo">2. Objetivo</a>
+      <a href="#kpis">3. KPIs &amp; Metas</a>
+      <a href="#producao">4. Plano de produção</a>
+      <a href="#setup">5. Setup técnico</a>
+      <a href="#testes">6. Roadmap de testes</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="funil">
+      <h2><span class="tag">ESTRATÉGIA</span>1. Como funciona o funil</h2>
+      <p>Cada produto validado abre uma escada de valor. O cliente entra por um produto barato e avança para ofertas maiores:</p>
+      <div class="funnel">
+        <div class="step">
+          <div class="t">1 · Lowticket — ~R$ 27</div>
+          <div class="d">Porta de entrada. Meta de ROAS 1,2 — cobre o imposto da Meta e a taxa da plataforma, empatando na entrada. Captura o comprador.</div>
+        </div>
+        <div class="step">
+          <div class="t">2 · Ingresso do evento (OVH) — R$ 37 a 47</div>
+          <div class="d">Ofertado na página de obrigado, logo após a compra do lowticket. Evento ao vivo que aquece e qualifica o lead.</div>
+        </div>
+        <div class="step win">
+          <div class="t">3 · Produto principal (Holo) — R$ 1.997</div>
+          <div class="d">Vendido durante o evento OVH. É aqui que mora o lucro real do projeto.</div>
+        </div>
+      </div>
+      <p>Por isso medimos o lowticket de forma diferente: ele é avaliado por <strong>eficiência de aquisição</strong>, não por lucro imediato.</p>
+
+      <h3>Desenho do funil — Produto 01</h3>
+      <p>Como o fluxo acontece na prática, da primeira venda até o produto principal:</p>
+      <div class="flow">
+        <div class="box" style="width:100%">
+          <div class="s">Topo · Tráfego</div>
+          <div class="t">Anúncios (Meta Ads)</div>
+          <div class="d">Captação fria para a oferta do lowticket</div>
+        </div>
+        <div class="arrow">▼</div>
+        <div class="box" style="width:88%">
+          <div class="s">Porta de entrada</div>
+          <div class="t">Lowticket — ~R$ 27</div>
+          <div class="d">Primeira compra. Meta de ROAS 1,2 — cobre imposto da Meta e taxa da plataforma, empatando na entrada</div>
+        </div>
+        <div class="arrow">▼</div>
+        <div class="box" style="width:74%">
+          <div class="s">Pós-compra</div>
+          <div class="t">Página de Obrigado</div>
+          <div class="d">Logo após a compra, apresenta a oferta do <strong>OVH</strong></div>
+        </div>
+        <div class="arrow">▼</div>
+        <div class="box" style="width:60%">
+          <div class="s">Evento ao vivo · ingresso R$ 37–47</div>
+          <div class="t">OVH</div>
+          <div class="d">Evento ao vivo onde o produto principal é apresentado e vendido</div>
+        </div>
+        <div class="arrow">▼</div>
+        <div class="box win" style="width:48%">
+          <div class="s">Produto principal</div>
+          <div class="t">Holo — R$ 1.997</div>
+          <div class="d">Onde mora o lucro real do funil</div>
+        </div>
+      </div>
+      <div class="note">
+        No <strong>Produto 01</strong>, o lowticket existe para colocar o comprador dentro do funil. A venda do produto principal (<strong>Holo</strong>) acontece via <strong>OVH</strong>, ofertado já na página de obrigado.
+      </div>
+    </section>
+
+    <section id="objetivo">
+      <h2><span class="tag">VISÃO GERAL</span>2. Objetivo do projeto</h2>
+      <p class="lead">Validar o maior número possível de <strong>produtos de baixo valor (lowticket)</strong> como porta de entrada do funil, identificando quais escalam de forma saudável e alimentam a venda do produto principal.</p>
+      <p>O lowticket não precisa dar lucro sozinho. Ele se paga (<strong>ROAS 1,2</strong>) e traz comprador qualificado para a próxima etapa. O lucro real acontece na escada de valor — no ingresso do evento e no produto principal.</p>
+      <div class="note">
+        Em resumo: o objetivo desta fase não é “ganhar dinheiro no lowticket”, e sim <strong>descobrir quais produtos e funis funcionam</strong> como boca de entrada, com custo controlado e dados confiáveis para decidir onde investir.
+      </div>
+    </section>
+
+    <section id="kpis">
+      <h2><span class="tag">RESULTADO</span>3. KPIs &amp; Metas</h2>
+      <p>Os indicadores abaixo guiam todas as decisões do projeto. A meta principal é o <strong>ROAS do lowticket</strong>.</p>
+      <table>
+        <tr><th>Indicador</th><th>O que mede</th><th>Meta</th></tr>
+        <tr><td><strong>ROAS do lowticket</strong></td><td>Retorno sobre o investido na porta de entrada</td><td><span class="pill green">≥ 1,2</span></td></tr>
+        <tr><td>CPA (custo por venda)</td><td>Quanto custa cada comprador do lowticket</td><td>≤ R$ 22 (no ticket de R$ 27)</td></tr>
+        <tr><td>Produtos validados</td><td>Ofertas que provaram funcionar como boca de funil</td><td>Acumular ao longo do período</td></tr>
+        <tr><td>Conversão Thank-you → Ingresso (OVH)</td><td>% de compradores que pegam o ingresso de R$ 37–47</td><td>Acompanhar e melhorar</td></tr>
+        <tr><td>Conversão Evento → Produto principal</td><td>% que compra o Holo (R$ 1.997) no OVH</td><td>Acompanhar (lucro real)</td></tr>
+      </table>
+      <div class="grid">
+        <div class="card"><span class="big">1,2</span><div class="lbl">Meta de ROAS no lowticket</div></div>
+        <div class="card"><span class="big">2</span><div class="lbl">Produtos validados em paralelo</div></div>
+        <div class="card"><span class="big">21–30d</span><div class="lbl">Janela de leitura por página</div></div>
+      </div>
+      <div class="note">
+        <strong>Régua de decisão (simples):</strong>
+        <span class="pill green">ROAS ≥ 1,2 → escala</span>
+        <span class="pill yellow">ROAS 0,8–1,1 → otimiza</span>
+        <span class="pill red">ROAS &lt; 0,7 → encerra</span>
+      </div>
+    </section>
+
+    <section id="producao">
+      <h2><span class="tag">ENTREGAS</span>4. Plano de produção</h2>
+      <h3>Criativos</h3>
+      <table>
+        <tr><th>Momento</th><th>Quantidade</th><th>Composição</th></tr>
+        <tr><td>Início de cada produto</td><td><strong>15 criativos</strong></td><td>Maioria em vídeo (que tende a performar melhor) — ex.: 7 vídeo · 4 estático · 4 carrossel, em ângulos diferentes (dor · desejo · prova · curiosidade)</td></tr>
+        <tr><td>Manutenção semanal</td><td><strong>6 criativos novos / semana</strong></td><td>Repõem os criativos cansados + abrem ângulos novos, sempre priorizando vídeo</td></tr>
+      </table>
+      <div class="note">
+        <strong>Vídeo é prioridade.</strong> Tende a entregar melhor custo de aquisição, então mantém peso maior tanto na largada (15) quanto na renovação semanal (6).
+      </div>
+      <h3>Páginas</h3>
+      <table>
+        <tr><th>Momento</th><th>Quantidade</th><th>Observação</th></tr>
+        <tr><td>Início de cada produto</td><td><strong>2 páginas</strong></td><td>Preferência: <strong>1 página normal + 1 quiz</strong> (ver roadmap de testes)</td></tr>
+        <tr><td>Teste de variações</td><td><strong>a partir de 21 dias</strong></td><td>Com dado acumulado, testamos variações para ver o que performa mais (muda 1 elemento por vez: headline · promessa · estrutura)</td></tr>
+      </table>
+      <div class="note">
+        Páginas precisam de <strong>volume de tráfego acumulado</strong> para gerar dado confiável. Por isso só começamos a testar variações <strong>depois de 21 dias</strong> — antes disso não há leitura segura.
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2><span class="tag">INFRAESTRUTURA</span>5. Setup técnico</h2>
+      <p>Cada produto/funil roda em ambiente isolado, para que os dados de um não contaminem os do outro:</p>
+      <table>
+        <tr><th>Item</th><th>Como será feito</th><th>Por quê</th></tr>
+        <tr><td><strong>Conta de anúncio (CA) isolada</strong></td><td>Cada produto principal roda em sua própria conta</td><td>Histórico e aprendizado da campanha não se misturam; leitura limpa de resultado</td></tr>
+        <tr><td><strong>Pixel isolado</strong></td><td>Um pixel dedicado por funil/produto</td><td>Otimização e públicos não são poluídos por eventos de outro produto</td></tr>
+      </table>
+      <div class="note">
+        Isolar conta e pixel é o que garante que, quando um produto for declarado “vencedor” ou “perdedor”, a decisão seja baseada em dados reais daquele produto — sem ruído de campanhas vizinhas.
+      </div>
+    </section>
+
+    <section id="testes">
+      <h2><span class="tag">EXPERIMENTOS</span>6. Roadmap de testes</h2>
+      <p>Além de testar produtos, testamos <strong>formatos de funil</strong> para descobrir qual converte e qualifica melhor.</p>
+      <h3>Teste principal: página direta × funil de quiz</h3>
+      <ul>
+        <li><strong>Página direta:</strong> oferta apresentada de forma direta, do problema à compra.</li>
+        <li><strong>Funil de quiz:</strong> o lead responde algumas perguntas, recebe um diagnóstico e só então vê a oferta.</li>
+      </ul>
+      <p>A hipótese é que o <strong>quiz qualifique melhor</strong> e aqueça o lead, aumentando a conversão na Thank-you page e no ingresso. O teste roda dentro do produto campeão, com janela de 21–30 dias de dados antes de decidir.</p>
+      <div class="note">
+        O quiz vira parte do arsenal: se vencer no produto campeão, replicamos o formato nos próximos produtos validados.
+      </div>
+      <footer>
+        Planejamento Elainne Ourives · gerado em 09/06/2026 · meta de ROAS 1,2 no lowticket ·
+        funil lowticket (R$ 27) → OVH / ingresso (R$ 37–47) → Holo (R$ 1.997).
+      </footer>
+    </section>
+  </main>
+</div>
+<script>
+  const links=[...document.querySelectorAll('#nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const i=secs.indexOf(e.target);
+      if(i>-1)links[i].classList.add('active');
+    }});
+  },{rootMargin:'-20% 0px -70% 0px'});
+  secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
